@@ -2,15 +2,15 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:statitikcard/l10n/statitik_localizations.dart';
+import 'package:statitikcard/models/poke_data_navigation.dart';
+import 'package:statitikcard/models/poke_language.dart';
 
-import 'package:statitikcard/screenOld/cartes/card_statistic.dart';
 import 'package:statitikcard/screenOld/options.dart';
 import 'package:statitikcard/screenOld/PokeSpace/pokespace_connexion.dart';
 import 'package:statitikcard/screenOld/widgets/news_dialog.dart';
 import 'package:statitikcard/screens/admin/page_admin_menu.dart';
+import 'package:statitikcard/screens/card/page_cards.dart';
 import 'package:statitikcard/screens/page_expansions.dart';
 import 'package:statitikcard/screens/products/page_products_explorer.dart';
 import 'package:statitikcard/services/news.dart';
@@ -33,37 +33,8 @@ class MainHome extends StatefulWidget {
 
 class _MainHomeState extends State<MainHome> with TickerProviderStateMixin {
   int _selectedIndex = 1;
-  late List<Widget> _widgetOptions;
+
   List<News> _news = [];
-  @override
-  void initState() {
-    super.initState();
-
-    _widgetOptions = [
-      const DrawHomePage(),
-      const PageExpansions(),
-      const CardStatisticPage(),
-      PageProductsExplorer.view(Environment.instance.pkCollection(), Environment.instance.pkRendering()),
-      const OptionsPage(),
-      if(Environment.instance.isAdministrator())
-        PageAdminMenu(Environment.instance.pkCollection(), Environment.instance.pkRendering(), Environment.instance.pkDB()),
-    ];
-
-    final locale = null; //Localizations.maybeLocaleOf(context);
-    if(locale != null) {
-      SharedPreferences.getInstance().then((prefs) {
-        var latestId = prefs.getInt('LatestNews') ?? 0;
-        News.readFromDB(locale, latestId).then((news) {
-          setState(() {
-            if (news.isNotEmpty) {
-              prefs.setInt('LatestNews', news[0].id);
-              _news = news;
-            }
-          });
-        });
-      });
-    }
-  }
 
   List<NavigationData> navigation(BuildContext context) {
     return [
@@ -108,6 +79,20 @@ class _MainHomeState extends State<MainHome> with TickerProviderStateMixin {
         }
       );
     }
+    final locale = Localizations.localeOf(context);
+    final l = Environment.instance.pkCollection().language( Language.fromLocale(locale) );
+    PokeNavLanguage navL = PokeNavLanguage(Environment.instance.pkCollection(), Environment.instance.pkRendering(), l);
+
+    final widgetOptions = [
+      const DrawHomePage(),
+      const PageExpansions(),
+      PageCards(navL),
+      PageProductsExplorer.view(Environment.instance.pkCollection(), Environment.instance.pkRendering()),
+      const OptionsPage(),
+      if(Environment.instance.isAdministrator())
+        PageAdminMenu(Environment.instance.pkCollection(), Environment.instance.pkRendering(), Environment.instance.pkDB()),
+    ];
+
     final nav = navigation(context);
     return LayoutBuilder(builder: (context, constraints) {
       if( !Platform.isWindows || constraints.minWidth < 500 ) {
@@ -127,7 +112,7 @@ class _MainHomeState extends State<MainHome> with TickerProviderStateMixin {
                 },)
           ),
           body: SafeArea(
-            child: _widgetOptions[_selectedIndex]
+            child: widgetOptions[_selectedIndex]
           )
         );
       } else {
@@ -150,7 +135,7 @@ class _MainHomeState extends State<MainHome> with TickerProviderStateMixin {
                   }
                 ),
                 Expanded(
-                  child: _widgetOptions[_selectedIndex]
+                  child: widgetOptions[_selectedIndex]
                 ),
               ]
           ),

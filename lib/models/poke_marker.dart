@@ -59,6 +59,8 @@ class PokeMarker
     return _isByLanguage ? "${_id.id()}_${l.code()}" : _id.id().toString();
   }
 
+  Color color() { return _color; }
+
   Widget icon(PokeLanguage l, {height}) {
     //var val = _image;
     //return drawCachedImage('logo', val, height: height,

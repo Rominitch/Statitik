@@ -122,10 +122,13 @@ class _StatitikAppState extends State<StatitikApp> {
       builder: EasyLoading.init(),
       routes: {
         '/':        (context) => const ApplicationWidget(),
+        /*
         '/home':    (context) => const ApplicationWidget(),
         '/stats':   (context) => StatsPage(),
         '/cards':   (context) => const CardStatisticPage(),
         '/thanks':  (context) => const ThanksPage(),
+
+         */
       }
     );
   }
