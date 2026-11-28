@@ -173,18 +173,18 @@ class PokeCardViewerIdentifier {
 
       // Mine
       var cardIdentifier = "${idCard.toString()}_${idImage.toString()}";
-      var cardPath = "StatitikCard/card/${codeLangue}/${expansion.icon()}/$cardIdentifier";
+      var cardPath = "StatitikCard/card/$codeLangue/${expansion.icon()}/$cardIdentifier";
       var formats = ["webp", "png", "jpg"];
       for (var ext in formats) { images.add(Uri(scheme: scheme, host:moucaServer, path: "$cardPath.$ext"));}
 
       if(idCard.listId == 1) {
-        var cardEnergyPath = "StatitikCard/card/${codeLangue}/E_${expansion.icon()}_${idCard.numberId+1}";
+        var cardEnergyPath = "StatitikCard/card/$codeLangue/E_${expansion.icon()}_${idCard.numberId+1}";
         for (var ext in formats) { images.add(Uri(scheme: scheme, host:moucaServer, path: "$cardEnergyPath.$ext"));}
-        var cardEnergy2Path = "StatitikCard/card/${codeLangue}/E_${defaultImage.cardImage}_${idCard.numberId+1}";
+        var cardEnergy2Path = "StatitikCard/card/$codeLangue/E_${defaultImage.cardImage}_${idCard.numberId+1}";
         for (var ext in formats) { images.add(Uri(scheme: scheme, host:moucaServer, path: "$cardEnergy2Path.$ext"));}
       }
       if(idCard.listId == 2) {
-        var cardNoNumberPath = "StatitikCard/card/${codeLangue}/$cardIdentifier";
+        var cardNoNumberPath = "StatitikCard/card/$codeLangue/$cardIdentifier";
         for (var ext in formats) { images.add(Uri(scheme: scheme, host:moucaServer, path: "$cardNoNumberPath.$ext"));}
       }
 

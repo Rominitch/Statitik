@@ -10,6 +10,7 @@ import 'package:statitikcard/screens/card/card_images_list.dart';
 import 'package:statitikcard/services/environment.dart';
 
 import 'card_viewer.dart';
+
 class CardBody extends StatefulWidget {
   final PokeCardViewerIdentifier cvId;
   //final PokeLangage         language;
